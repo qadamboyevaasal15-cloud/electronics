@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Elektronika ta'mir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-wrench"></i><span>TechFix</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active" data-page="home">Bosh</a></li>
+                <li><a href="#" data-page="services">Xizmatlar</a></li>
+                <li><a href="#" data-page="order">Buyurtma</a></li>
+                <li><a href="#" data-page="contact">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Elektronikangizni</h1>
+                <h2>bizga ishonish</h2>
+                <p>Tejkor, ishonchli va sifatli ta'mir xizmati</p>
+                <button class="cta-btn" onclick="showPage('order')">Buyurtma berish</button>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <h2>Xizmatlar</h2>
+            <div class="service-grid">
+                <div class="service-card" onclick="selectService('phone')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Telefon</h3>
+                    <p>Ekran, batareya, datchiklar</p>
+                </div>
+                <div class="service-card" onclick="selectService('laptop')">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Noutbuk</h3>
+                    <p>Ta'mirlash, tozalash,部件</p>
+                </div>
+                <div class="service-card" onclick="selectService('tv')">
+                    <i class="fas fa-tv"></i>
+                    <h3>Televizor</h3>
+                    <p>Panel, плата, звук</p>
+                </div>
+                <div class="service-card" onclick="selectService('console')">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>PlayStation</h3>
+                    <p>Disk, yurituvchi, ta'mir</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="order" id="order">
+            <h2>Buyurtma berish</h2>
+            <form id="repairForm">
+                <div class="form-group">
+                    <label>Qurilma turi</label>
+                    <select id="deviceType" required>
+                        <option value="">Tanlang...</option>
+                        <option value="phone">Telefon</option>
+                        <option value="laptop">Noutbuk</option>
+                        <option value="tv">Televizor</option>
+                        <option value="console">PlayStation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Muammo</label>
+                    <select id="problem" required>
+                        <option value="">Tanlang...</option>
+                        <option value="screen">Ekran buzilgan</option>
+                        <option value="battery">Batareya</option>
+                        <option value="water">Suv tushgan</option>
+                        <option value="software">Dasturiy</option>
+                        <option value="other">Boshqa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ismingiz</label>
+                    <input type="text" id="name" placeholder="Ismingiz" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" id="phone" placeholder="+998 90 123-45-67" required>
+                </div>
+                <div class="form-group">
+                    <label>Manzil</label>
+                    <input type="text" id="address" placeholder="Manzilingiz">
+                </div>
+                <button type="submit" class="submit-btn">Yuborish</button>
+            </form>
+            <div id="orderSuccess" class="success-message" style="display:none;">
+                <i class="fas fa-check-circle"></i>
+                <h3>Buyurtma qabul qilindi!</h3>
+                <p>Tejda siz bilan bog'lanamiz</p>
+            </div>
+        </section>
+
+        <section class="track" id="track">
+            <h2>Buyurtmani kuzatish</h2>
+            <div class="track-form">
+                <input type="text" id="trackNumber" placeholder="Buyurtma raqami">
+                <button onclick="trackOrder()">Qidirish</button>
+            </div>
+            <div id="trackResult" class="track-result" style="display:none;"></div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>Bog'lanish</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Telefon</h3>
+                    <p>+998 90 123-45-67</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Manzil</h3>
+                    <p>Toshkent, Amir Temur 45</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Ish vaqti</h3>
+                    <p>Har kuni 9:00 - 20:00</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-wrench"></i> TechFix</h3>
+                <p>Eng ishonchli ta'mir xizmati.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Havolalar</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Bosh</a></li>
+                    <li><a href="#" onclick="showPage('services')">Xizmatlar</a></li>
+                    <li><a href="#" onclick="showPage('order')">Buyurtma</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Ijtimoiy tarmoqlar</h4>
+                <div class="social">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TechFix. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
